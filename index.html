@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPA Assistant Documentation</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        * {
+      margin: 0;
+        padding: 0;
+       box-sizing: border-box;
+        }
+
+        :root {
+ --primary-color: #0078D4;
+ --primary-dark: #005A9E;
+            --secondary-color: #50E6FF;
+       --background: #FFFFFF;
+            --sidebar-bg: #F3F2F1;
+            --sidebar-hover: #E1DFDD;
+      --text-primary: #323130;
+  --text-secondary: #605E5C;
+            --border-color: #EDEBE9;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+        }
+
+        body {
+         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   line-height: 1.6;
+  color: var(--text-primary);
+    background-color: var(--background);
+       overflow-x: hidden;
+        }
+
+        /* Header */
+  .header {
+         background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+       padding: 20px 30px;
+  box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+      }
+
+     .header-content {
+            display: flex;
+            align-items: center;
+       justify-content: space-between;
+  max-width: 1400px;
+        margin: 0 auto;
+        }
+
+        .header h1 {
+            font-size: 24px;
+         font-weight: 600;
+         display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .logo {
+            font-size: 32px;
+        }
+
+    .version-badge {
+  background: rgba(255, 255, 255, 0.2);
+     padding: 4px 12px;
+            border-radius: 12px;
+   font-size: 12px;
+     font-weight: 500;
+        }
+
+        /* Container */
+    .container {
+  display: flex;
+       max-width: 1400px;
+    margin: 0 auto;
+   min-height: calc(100vh - 80px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+          width: 280px;
+       background-color: var(--sidebar-bg);
+     border-right: 1px solid var(--border-color);
+     padding: 24px 0;
+         position: sticky;
+            top: 80px;
+   height: calc(100vh - 80px);
+overflow-y: auto;
+        }
+
+        .sidebar::-webkit-scrollbar {
+       width: 6px;
+        }
+
+     .sidebar::-webkit-scrollbar-track {
+        background: transparent;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #C8C6C4;
+       border-radius: 3px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: #A19F9D;
+        }
+
+        .nav-section {
+            margin-bottom: 24px;
+  }
+
+        .nav-section-title {
+            padding: 8px 24px;
+      font-size: 11px;
+      font-weight: 600;
+     text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .nav-item {
+         display: flex;
+            align-items: center;
+    padding: 12px 24px;
+      color: var(--text-primary);
+            text-decoration: none;
+ transition: var(--transition);
+            cursor: pointer;
+    border-left: 3px solid transparent;
+   }
+
+        .nav-item:hover {
+    background-color: var(--sidebar-hover);
+            border-left-color: var(--primary-color);
+   }
+
+        .nav-item.active {
+     background-color: var(--sidebar-hover);
+    border-left-color: var(--primary-color);
+  color: var(--primary-color);
+        font-weight: 600;
+        }
+
+        .nav-item-icon {
+      font-size: 20px;
+         margin-right: 12px;
+          min-width: 20px;
+        }
+
+     .nav-item-text {
+            font-size: 14px;
+        }
+
+  /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 40px 60px;
+            overflow-y: auto;
+        }
+
+        .content-header {
+            margin-bottom: 32px;
+        }
+
+  .content-header h2 {
+    font-size: 32px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .content-header p {
+       font-size: 16px;
+          color: var(--text-secondary);
+        }
+
+        /* Markdown Content Styling */
+        .markdown-content {
+            line-height: 1.8;
+            max-width: 900px;
+        }
+
+        .markdown-content h1 {
+            font-size: 2.5em;
+            margin-top: 0;
+          margin-bottom: 0.5em;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.3em;
+   }
+
+      .markdown-content h2 {
+    font-size: 2em;
+      margin-top: 1.5em;
+         margin-bottom: 0.5em;
+            color: var(--text-primary);
+   border-bottom: 1px solid var(--border-color);
+padding-bottom: 0.3em;
+        }
+
+        .markdown-content h3 {
+            font-size: 1.5em;
+    margin-top: 1.2em;
+     margin-bottom: 0.5em;
+        color: var(--text-primary);
+   }
+
+        .markdown-content h4 {
+            font-size: 1.2em;
+         margin-top: 1em;
+ margin-bottom: 0.5em;
+  color: var(--text-primary);
+  }
+
+        .markdown-content p {
+            margin-bottom: 1em;
+        }
+
+        .markdown-content ul, .markdown-content ol {
+            margin-bottom: 1em;
+    padding-left: 2em;
+        }
+
+        .markdown-content li {
+         margin-bottom: 0.5em;
+      }
+
+        .markdown-content a {
+       color: var(--primary-color);
+ text-decoration: none;
+        }
+
+        .markdown-content a:hover {
+            text-decoration: underline;
+        }
+
+  .markdown-content code {
+    background: var(--sidebar-bg);
+     padding: 2px 6px;
+    border-radius: 3px;
+        font-family: 'Consolas', 'Monaco', monospace;
+        font-size: 0.9em;
+        }
+
+        .markdown-content pre {
+            background: var(--sidebar-bg);
+            padding: 16px;
+   border-radius: 6px;
+  overflow-x: auto;
+   margin-bottom: 1em;
+        }
+
+        .markdown-content pre code {
+     background: none;
+            padding: 0;
+        }
+
+     .markdown-content blockquote {
+        border-left: 4px solid var(--primary-color);
+        padding-left: 16px;
+            margin: 1em 0;
+            color: var(--text-secondary);
+      font-style: italic;
+      }
+
+  .markdown-content table {
+            border-collapse: collapse;
+          width: 100%;
+            margin-bottom: 1em;
+        }
+
+      .markdown-content th, .markdown-content td {
+    border: 1px solid var(--border-color);
+  padding: 12px;
+       text-align: left;
+        }
+
+.markdown-content th {
+       background: var(--sidebar-bg);
+  font-weight: 600;
+  }
+
+     .markdown-content img {
+            max-width: 100%;
+            height: auto;
+border-radius: 6px;
+     margin: 1em 0;
+     }
+
+    .markdown-content hr {
+      border: none;
+  border-top: 1px solid var(--border-color);
+       margin: 2em 0;
+  }
+
+   /* Loading Indicator */
+        .loading {
+    display: none;
+            text-align: center;
+   padding: 40px;
+      color: var(--text-secondary);
+        }
+
+     .loading.active {
+     display: block;
+      }
+
+        .spinner {
+    border: 3px solid var(--border-color);
+       border-top: 3px solid var(--primary-color);
+     border-radius: 50%;
+            width: 40px;
+  height: 40px;
+            animation: spin 1s linear infinite;
+     margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+        0% { transform: rotate(0deg); }
+ 100% { transform: rotate(360deg); }
+ }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+            margin-bottom: 40px;
+      }
+
+        .card {
+ background: white;
+   border: 1px solid var(--border-color);
+            border-radius: 8px;
+     padding: 24px;
+            transition: var(--transition);
+cursor: pointer;
+      text-decoration: none;
+  color: inherit;
+       display: block;
+        }
+
+        .card:hover {
+  box-shadow: var(--shadow);
+         transform: translateY(-2px);
+  border-color: var(--primary-color);
+        }
+
+        .card-icon {
+            font-size: 40px;
+    margin-bottom: 16px;
+  display: block;
+        }
+
+        .card-title {
+            font-size: 20px;
+ font-weight: 600;
+          margin-bottom: 8px;
+          color: var(--text-primary);
+        }
+
+  .card-description {
+         font-size: 14px;
+     color: var(--text-secondary);
+          line-height: 1.5;
+       margin-bottom: 16px;
+   }
+
+        .card-link {
+         color: var(--primary-color);
+    font-size: 14px;
+            font-weight: 600;
+       display: inline-flex;
+         align-items: center;
+  gap: 6px;
+ }
+
+        .card-link::after {
+        content: '?';
+      transition: var(--transition);
+      }
+
+        .card:hover .card-link::after {
+ transform: translateX(4px);
+        }
+
+        /* Feature List */
+   .feature-list {
+   background: var(--sidebar-bg);
+ border-radius: 8px;
+ padding: 24px;
+            margin-top: 40px;
+  }
+
+  .feature-list h3 {
+  font-size: 20px;
+       margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+    .feature-items {
+            display: grid;
+         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+        }
+
+        .feature-item {
+   display: flex;
+  align-items: flex-start;
+    gap: 12px;
+            padding: 12px;
+       background: white;
+   border-radius: 6px;
+        }
+
+        .feature-icon {
+       font-size: 20px;
+color: var(--primary-color);
+          min-width: 20px;
+        }
+
+        .feature-text {
+            font-size: 14px;
+     color: var(--text-primary);
+      }
+
+        /* Quick Links */
+        .quick-links {
+            margin-top: 40px;
+        }
+
+        .quick-links h3 {
+            font-size: 20px;
+        margin-bottom: 16px;
+            color: var(--text-primary);
+   }
+
+  .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 12px;
+    }
+
+        .quick-link-btn {
+            display: flex;
+            align-items: center;
+    gap: 10px;
+          padding: 12px 16px;
+         background: white;
+      border: 1px solid var(--border-color);
+            border-radius: 6px;
+   text-decoration: none;
+            color: var(--text-primary);
+   transition: var(--transition);
+            font-size: 14px;
+      }
+
+        .quick-link-btn:hover {
+            background: var(--primary-color);
+        color: white;
+border-color: var(--primary-color);
+        }
+
+        .quick-link-icon {
+  font-size: 18px;
+        }
+
+        /* Search Box */
+        .search-box {
+      margin-bottom: 24px;
+    padding: 0 24px;
+        }
+
+  .search-input {
+   width: 100%;
+            padding: 10px 16px;
+            border: 1px solid var(--border-color);
+    border-radius: 6px;
+font-size: 14px;
+transition: var(--transition);
+   }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+          box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.1);
+   }
+
+        /* Mobile Menu Toggle */
+   .mobile-toggle {
+            display: none;
+  background: none;
+  border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+   }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+   .header-content {
+    padding: 0;
+            }
+
+            .mobile-toggle {
+             display: block;
+     }
+
+            .sidebar {
+    position: fixed;
+        left: -280px;
+     top: 80px;
+       z-index: 999;
+      box-shadow: var(--shadow);
+transition: var(--transition);
+            }
+
+            .sidebar.active {
+  left: 0;
+   }
+
+            .main-content {
+           padding: 24px;
+            }
+
+          .cards-grid {
+        grid-template-columns: 1fr;
+       }
+
+    .content-header h2 {
+                font-size: 24px;
+        }
+
+            .markdown-content {
+           font-size: 14px;
+     }
+        }
+
+        /* Footer */
+        .footer {
+   background: var(--sidebar-bg);
+            border-top: 1px solid var(--border-color);
+     padding: 24px 60px;
+            text-align: center;
+      color: var(--text-secondary);
+     font-size: 14px;
+        }
+
+        .footer a {
+            color: var(--primary-color);
+  text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+  <h1>
+          <span class="logo">&#129302;</span>
+        RPA Assistant Documentation
+ <span class="version-badge">v6.5</span>
+     </h1>
+  <button class="mobile-toggle" onclick="toggleSidebar()">&#9776;</button>
+        </div>
+    </header>
+
+    <!-- Container -->
+  <div class="container">
+        <!-- Sidebar -->
+   <aside class="sidebar" id="sidebar">
+      <!-- Search -->
+         <div class="search-box">
+     <input type="text" class="search-input" placeholder="Search documentation..." id="searchInput" onkeyup="filterNav()">
+            </div>
+
+            <!-- Navigation -->
+            <nav>
+      <div class="nav-section">
+ <div class="nav-section-title">Getting Started</div>
+     <a href="#home" class="nav-item active" onclick="showContent('home')">
+  <span class="nav-item-icon">&#127968;</span>
+ <span class="nav-item-text">Home</span>
+         </a>
+          <a href="#quick-start" class="nav-item" onclick="loadMarkdown('RPA_Assistant_Quick_Start_Guide.md', 'Quick Start Guide')">
+    <span class="nav-item-icon">&#128640;</span>
+         <span class="nav-item-text">Quick Start Guide</span>
+      </a>
+       </div>
+
+        <div class="nav-section">
+      <div class="nav-section-title">User Documentation</div>
+            <a href="#user-guide" class="nav-item" onclick="loadMarkdown('RPA_Assistant_User_Guide.md', 'User Guide')">
+        <span class="nav-item-icon">&#128214;</span>
+  <span class="nav-item-text">Complete User Guide</span>
+            </a>
+         <a href="#feature-reference" class="nav-item" onclick="loadMarkdown('RPA_Assistant_Feature_Reference.md', 'Feature Reference')">
+         <span class="nav-item-icon">&#128295;</span>
+    <span class="nav-item-text">Feature Reference</span>
+ </a>
+    </div>
+
+          <div class="nav-section">
+         <div class="nav-section-title">Administrator</div>
+   <a href="#admin-guide" class="nav-item" onclick="loadMarkdown('RPA_Assistant_Administrator_Guide.md', 'Administrator Guide')">
+  <span class="nav-item-icon">&#128736;</span>
+    <span class="nav-item-text">Administrator Guide</span>
+      </a>
+         </div>
+
+       <div class="nav-section">
+         <div class="nav-section-title">Resources</div>
+      <a href="#video-tutorials" class="nav-item" onclick="showContent('videos')">
+           <span class="nav-item-icon">&#127909;</span>
+     <span class="nav-item-text">Video Tutorials</span>
+     </a>
+   <a href="#faq" class="nav-item" onclick="showContent('faq')">
+    <span class="nav-item-icon">&#10067;</span>
+ <span class="nav-item-text">FAQs</span>
+  </a>
+   <a href="#support" class="nav-item" onclick="showContent('support')">
+          <span class="nav-item-icon">&#128172;</span>
+            <span class="nav-item-text">Support</span>
+     </a>
+   </div>
+         </nav>
+     </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+       <!-- Loading Indicator -->
+            <div class="loading" id="loading">
+      <div class="spinner"></div>
+            <p>Loading documentation...</p>
+            </div>
+
+         <!-- Home Content -->
+       <div class="content-section" id="home-content">
+    <div class="content-header">
+          <h2>Welcome to RPA Assistant Documentation</h2>
+  <p>Your comprehensive guide to automation made simple</p>
+                </div>
+
+          <!-- Main Documentation Cards -->
+   <div class="cards-grid">
+    <a href="#quick-start" class="card" onclick="loadMarkdown('RPA_Assistant_Quick_Start_Guide.md', 'Quick Start Guide')">
+     <span class="card-icon">&#128640;</span>
+     <h3 class="card-title">Quick Start Guide</h3>
+     <p class="card-description">Get up and running in 5 minutes. Perfect for first-time users.</p>
+        <span class="card-link">Start Here</span>
+      </a>
+
+            <a href="#user-guide" class="card" onclick="loadMarkdown('RPA_Assistant_User_Guide.md', 'User Guide')">
+    <span class="card-icon">&#128214;</span>
+     <h3 class="card-title">User Guide</h3>
+    <p class="card-description">Complete guide covering all features, workflows, and configuration.</p>
+     <span class="card-link">Read Guide</span>
+        </a>
+
+  <a href="#feature-reference" class="card" onclick="loadMarkdown('RPA_Assistant_Feature_Reference.md', 'Feature Reference')">
+       <span class="card-icon">&#128295;</span>
+         <h3 class="card-title">Feature Reference</h3>
+    <p class="card-description">Detailed technical reference for power users and developers.</p>
+        <span class="card-link">View Reference</span>
+    </a>
+
+            <a href="#admin-guide" class="card" onclick="loadMarkdown('RPA_Assistant_Administrator_Guide.md', 'Administrator Guide')">
+    <span class="card-icon">&#128736;</span>
+         <h3 class="card-title">Administrator Guide</h3>
+     <p class="card-description">Deployment, configuration, and management for IT professionals.</p>
+  <span class="card-link">Admin Guide</span>
+  </a>
+        </div>
+
+   <!-- What's New -->
+   <div class="feature-list">
+   <h3>&#10024; What's New in Version 6.5</h3>
+    <div class="feature-items">
+     <div class="feature-item">
+   <span class="feature-icon">&#127912;</span>
+        <span class="feature-text">Modern UI with custom title bar and theme support</span>
+  </div>
+       <div class="feature-item">
+      <span class="feature-icon">&#128197;</span>
+   <span class="feature-text">Enhanced reminder system with flexible recurrence options</span>
+  </div>
+            <div class="feature-item">
+  <span class="feature-icon">&#9881;</span>
+            <span class="feature-text">Dynamic workflow parameter configuration</span>
+      </div>
+        <div class="feature-item">
+  <span class="feature-icon">&#128269;</span>
+   <span class="feature-text">Improved search and filtering capabilities</span>
+  </div>
+     <div class="feature-item">
+      <span class="feature-icon">&#128202;</span>
+     <span class="feature-text">Project grouping view for better organization</span>
+            </div>
+      <div class="feature-item">
+      <span class="feature-icon">&#9000;</span>
+    <span class="feature-text">Global keyboard shortcuts for instant workflow access</span>
+     </div>
+     </div>
+ </div>
+
+      <!-- Quick Links -->
+        <div class="quick-links">
+      <h3>&#127919; Quick Links</h3>
+          <div class="quick-links-grid">
+ <a href="#user-guide" class="quick-link-btn" onclick="loadMarkdown('RPA_Assistant_User_Guide.md', 'User Guide', 'getting-started')">
+    <span class="quick-link-icon">&#128274;</span>
+          First Time Sign In
+  </a>
+   <a href="#user-guide" class="quick-link-btn" onclick="loadMarkdown('RPA_Assistant_User_Guide.md', 'User Guide', 'running-automations')">
+     <span class="quick-link-icon">&#9654;</span>
+        Run a Workflow
+          </a>
+   <a href="#user-guide" class="quick-link-btn" onclick="loadMarkdown('RPA_Assistant_User_Guide.md', 'User Guide', 'reminders')">
+   <span class="quick-link-icon">&#9200;</span>
+      Schedule Workflows
+  </a>
+       <a href="#user-guide" class="quick-link-btn" onclick="loadMarkdown('RPA_Assistant_User_Guide.md', 'User Guide', 'keyboard-shortcuts')">
+  <span class="quick-link-icon">&#9000;</span>
+  Keyboard Shortcuts
+        </a>
+    <a href="#user-guide" class="quick-link-btn" onclick="loadMarkdown('RPA_Assistant_User_Guide.md', 'User Guide', 'troubleshooting')">
+    <span class="quick-link-icon">&#128295;</span>
+       Troubleshooting
+       </a>
+            <a href="#user-guide" class="quick-link-btn" onclick="loadMarkdown('RPA_Assistant_User_Guide.md', 'User Guide', 'faqs')">
+        <span class="quick-link-icon">&#10067;</span>
+  FAQs
+       </a>
+   </div>
+        </div>
+     </div>
+
+            <!-- Markdown Content Container -->
+            <div class="content-section markdown-content" id="markdown-content" style="display: none;">
+        <!-- Markdown will be rendered here -->
+  </div>
+
+       <!-- Video Tutorials Content -->
+  <div class="content-section" id="videos-content" style="display: none;">
+          <div class="content-header">
+      <h2>&#127909; Video Tutorials</h2>
+                  <p>Learn RPA Assistant through step-by-step video guides</p>
+           </div>
+   <div class="cards-grid">
+        <div class="card">
+    <span class="card-icon">&#127916;</span>
+          <h3 class="card-title">Getting Started</h3>
+       <p class="card-description">Introduction to RPA Assistant and basic features</p>
+   <span class="card-link">Coming Soon</span>
+         </div>
+  <div class="card">
+     <span class="card-icon">&#127916;</span>
+         <h3 class="card-title">Running Workflows</h3>
+     <p class="card-description">Learn how to execute and monitor automations</p>
+    <span class="card-link">Coming Soon</span>
+    </div>
+ <div class="card">
+       <span class="card-icon">&#127916;</span>
+     <h3 class="card-title">Advanced Features</h3>
+ <p class="card-description">Reminders, shortcuts, and configuration</p>
+            <span class="card-link">Coming Soon</span>
+       </div>
+          </div>
+ </div>
+
+ <!-- FAQ Content -->
+   <div class="content-section" id="faq-content" style="display: none;">
+                <div class="content-header">
+           <h2>&#10067; Frequently Asked Questions</h2>
+      <p>Quick answers to common questions</p>
+              </div>
+     <div class="feature-list">
+       <h3>Popular Questions</h3>
+    <p style="margin-top: 16px; color: var(--text-secondary);">
+           For a complete list of FAQs, please refer to the 
+     <a href="#user-guide" onclick="loadMarkdown('RPA_Assistant_User_Guide.md', 'User Guide', 'faqs')" style="color: var(--primary-color); text-decoration: none; cursor: pointer;">User Guide FAQ section</a>.
+    </p>
+   </div>
+ </div>
+
+ <!-- Support Content -->
+  <div class="content-section" id="support-content" style="display: none;">
+   <div class="content-header">
+       <h2>&#128172; Support &amp; Help</h2>
+  <p>Get the assistance you need</p>
+       </div>
+      <div class="cards-grid">
+      <div class="card">
+         <span class="card-icon">&#128231;</span>
+  <h3 class="card-title">Email Support</h3>
+     <p class="card-description">Contact your IT helpdesk or RPA administrator</p>
+       </div>
+      <div class="card">
+    <span class="card-icon">&#128218;</span>
+      <h3 class="card-title">Documentation</h3>
+  <p class="card-description">Browse comprehensive guides and references</p>
+   </div>
+        <div class="card">
+    <span class="card-icon">&#128295;</span>
+     <h3 class="card-title">Troubleshooting</h3>
+    <p class="card-description">Find solutions to common issues</p>
+   <a href="#user-guide" class="card-link" onclick="loadMarkdown('RPA_Assistant_User_Guide.md', 'User Guide', 'troubleshooting')">View Guide</a>
+   </div>
+   </div>
+      </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>
+    © 2025 Your Organization. All rights reserved. | 
+            <a href="README.md" target="_blank">Documentation Index</a>
+        </p>
+    </footer>
+
+    <script>
+        // Get the base path for loading markdown files
+     function getBasePath() {
+            // If running from file://, use relative path
+   // If running from http://, use current directory
+ const currentPath = window.location.href;
+if (currentPath.startsWith('file://')) {
+     return ''; // Same directory
+            }
+   return ''; // Same directory for http as well
+        }
+
+        // Toggle sidebar on mobile
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+        sidebar.classList.toggle('active');
+}
+
+        // Show different content sections
+   function showContent(section) {
+            // Hide all content sections
+        const sections = document.querySelectorAll('.content-section');
+       sections.forEach(s => s.style.display = 'none');
+
+            // Show selected section
+       document.getElementById(section + '-content').style.display = 'block';
+
+      // Update active nav item
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            if (event && event.currentTarget) {
+       event.currentTarget.classList.add('active');
+}
+
+    // Close sidebar on mobile
+            if (window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.remove('active');
+   }
+
+       // Scroll to top
+            document.getElementById('mainContent').scrollTop = 0;
+        }
+
+        // Load and render markdown file
+        async function loadMarkdown(filename, title, anchor = null) {
+   // Show loading indicator
+      const loading = document.getElementById('loading');
+        loading.classList.add('active');
+
+// Hide all content sections
+            const sections = document.querySelectorAll('.content-section');
+         sections.forEach(s => s.style.display = 'none');
+
+          // Update active nav item
+      const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            if (event && event.currentTarget) {
+        event.currentTarget.classList.add('active');
+            }
+
+    try {
+          // Try to fetch markdown file with proper path
+         const basePath = getBasePath();
+       const fullPath = basePath + filename;
+                
+console.log('Attempting to load:', fullPath);
+       
+    const response = await fetch(fullPath);
+     
+                if (!response.ok) {
+         throw new Error(`HTTP error! status: ${response.status}`);
+        }
+            
+     const markdown = await response.text();
+    
+       // Check if we got actual markdown content
+          if (!markdown || markdown.trim().length === 0) {
+throw new Error('Empty file content');
+     }
+           
+       // Convert markdown to HTML
+      const html = marked.parse(markdown);
+        
+              // Display in markdown content container
+     const markdownContent = document.getElementById('markdown-content');
+         markdownContent.innerHTML = html;
+   markdownContent.style.display = 'block';
+
+
+// Hide loading
+          loading.classList.remove('active');
+
+      // Close sidebar on mobile
+if (window.innerWidth <= 768) {
+  document.getElementById('sidebar').classList.remove('active');
+   }
+
+       // Scroll to anchor if provided
+   if (anchor) {
+       setTimeout(() => {
+        const element = document.getElementById(anchor);
+             if (element) {
+  element.scrollIntoView({ behavior: 'smooth' });
+      }
+        }, 100);
+        } else {
+           // Scroll to top
+      document.getElementById('mainContent').scrollTop = 0;
+          }
+
+      } catch (error) {
+          console.error('Error loading markdown:', error);
+ const markdownContent = document.getElementById('markdown-content');
+        
+                let errorMessage = `
+ <div class="content-header">
+            <h2>Error Loading Documentation</h2>
+    <p style="color: red;">Unable to load <strong>${filename}</strong></p>
+          </div>
+    <div class="feature-list">
+     <h3>Troubleshooting Tips:</h3>
+   <ul style="margin-left: 20px; margin-top: 10px;">
+   <li><strong>File Location:</strong> Make sure the file <code>${filename}</code> exists in the same directory as this index.html file.</li>
+    <li><strong>Browser Security:</strong> If opening from <code>file://</code>, some browsers block loading local files. Try:
+            <ul style="margin-left: 20px; margin-top: 5px;">
+       <li>Using a local web server (recommended)</li>
+ <li>Opening in Chrome with <code>--allow-file-access-from-files</code> flag</li>
+        <li>Using Firefox (usually works better with file:// protocol)</li>
+       </ul>
+     </li>
+         <li><strong>Alternative:</strong> You can open the markdown files directly in any text editor or markdown viewer.</li>
+                </ul>
+            <h3 style="margin-top: 20px;">Available Files:</h3>
+          <ul style="margin-left: 20px; margin-top: 10px;">
+              <li><a href="RPA_Assistant_Quick_Start_Guide.md" target="_blank">RPA_Assistant_Quick_Start_Guide.md</a></li>
+         <li><a href="RPA_Assistant_User_Guide.md" target="_blank">RPA_Assistant_User_Guide.md</a></li>
+    <li><a href="RPA_Assistant_Feature_Reference.md" target="_blank">RPA_Assistant_Feature_Reference.md</a></li>
+   <li><a href="RPA_Assistant_Administrator_Guide.md" target="_blank">RPA_Assistant_Administrator_Guide.md</a></li>
+          <li><a href="README.md" target="_blank">README.md</a></li>
+           </ul>
+       <p style="margin-top: 20px; padding: 12px; background: #FFF4CE; border-left: 4px solid #FFB900; border-radius: 4px;">
+          <strong>?? Quick Solution:</strong> Start a simple HTTP server in the docs directory:<br>
+    <code>python -m http.server 8000</code> or <code>python3 -m http.server 8000</code><br>
+      Then open <a href="http://localhost:8000/index.html" target="_blank">http://localhost:8000/index.html</a>
+    </p>
+     </div>
+         `;
+        
+      markdownContent.innerHTML = errorMessage;
+     markdownContent.style.display = 'block';
+       loading.classList.remove('active');
+   }
+   }
+
+        // Search/filter navigation
+        function filterNav() {
+            const input = document.getElementById('searchInput');
+        const filter = input.value.toLowerCase();
+const navItems = document.querySelectorAll('.nav-item');
+
+    navItems.forEach(item => {
+                const text = item.querySelector('.nav-item-text').textContent.toLowerCase();
+      if (text.includes(filter)) {
+           item.style.display = 'flex';
+                } else {
+             item.style.display = 'none';
+    }
+            });
+        }
+
+        // Close sidebar when clicking outside on mobile
+document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+      const toggle = document.querySelector('.mobile-toggle');
+            
+  if (window.innerWidth <= 768 && 
+     !sidebar.contains(event.target) && 
+                !toggle.contains(event.target) &&
+              sidebar.classList.contains('active')) {
+         sidebar.classList.remove('active');
+    }
+  });
+
+        // Handle browser back/forward buttons
+        window.addEventListener('popstate', function(event) {
+      if (event.state && event.state.section) {
+     showContent(event.state.section);
+     }
+        });
+
+        // Configure marked.js options
+      marked.setOptions({
+     breaks: true,
+            gfm: true,
+   headerIds: true,
+    mangle: false
+        });
+
+   // Check if files are accessible on page load
+        window.addEventListener('DOMContentLoaded', function() {
+   console.log('Documentation site loaded successfully');
+    console.log('Current location:', window.location.href);
+     console.log('Protocol:', window.location.protocol);
+            
+        // Show warning if using file:// protocol
+     if (window.location.protocol === 'file:') {
+          console.warn('?? Running from file:// protocol. Some browsers may block loading markdown files.');
+    console.info('?? Tip: Use a local web server for best experience: python -m http.server 8000');
+       }
+        });
+    </script>
+</body>
+</html>

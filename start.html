@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPA Assistant Documentation - Setup Required</title>
+    <style>
+        body {
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 800px;
+   margin: 50px auto;
+        padding: 20px;
+      line-height: 1.6;
+            background: #f5f5f5;
+     }
+        .container {
+            background: white;
+          padding: 40px;
+            border-radius: 8px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+        h1 {
+     color: #0078D4;
+            border-bottom: 3px solid #0078D4;
+            padding-bottom: 10px;
+        }
+        .success {
+   display: none;
+     padding: 20px;
+            background: #DFF6DD;
+            border-left: 4px solid #28A745;
+   border-radius: 4px;
+            margin: 20px 0;
+        }
+      .warning {
+            padding: 20px;
+       background: #FFF4CE;
+         border-left: 4px solid #FFB900;
+        border-radius: 4px;
+            margin: 20px 0;
+        }
+        .method {
+          background: #f8f9fa;
+            padding: 20px;
+      margin: 15px 0;
+     border-radius: 6px;
+ border-left: 4px solid #0078D4;
+        }
+        .method h3 {
+    margin-top: 0;
+            color: #0078D4;
+        }
+        code {
+            background: #e9ecef;
+     padding: 2px 8px;
+            border-radius: 3px;
+    font-family: Consolas, Monaco, monospace;
+  }
+        .btn {
+            display: inline-block;
+    padding: 12px 24px;
+            background: #0078D4;
+    color: white;
+            text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+      margin: 10px 10px 10px 0;
+  }
+        .btn:hover {
+       background: #005A9E;
+      }
+        .btn-secondary {
+background: #6c757d;
+        }
+        .btn-secondary:hover {
+  background: #5a6268;
+      }
+        ul {
+            margin-left: 20px;
+        }
+        li {
+            margin: 8px 0;
+    }
+        .icon {
+   font-size: 48px;
+            text-align: center;
+        margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">&#129302;</div>
+     <h1>RPA Assistant Documentation</h1>
+        
+        <div class="success" id="successMessage">
+ <h3>&#10004; Server is Running!</h3>
+          <p>The documentation server is accessible.</p>
+  <a href="index.html" class="btn">Open Documentation</a>
+      </div>
+
+        <div class="warning" id="warningMessage">
+     <h3>&#9888; Setup Required</h3>
+<p>To view the interactive documentation with full navigation and markdown rendering, please start the local web server.</p>
+        </div>
+
+        <div class="method">
+      <h3>&#128204; Method 1: Quick Start (Windows)</h3>
+   <ol>
+  <li>Double-click <code>start-server.bat</code></li>
+  <li>Your browser will automatically open</li>
+         <li>If not, navigate to: <a href="http://localhost:8000/index.html" target="_blank">http://localhost:8000/index.html</a></li>
+        </ol>
+      <p><strong>Or use PowerShell:</strong></p>
+       <ol>
+     <li>Right-click <code>start-server.ps1</code></li>
+       <li>Select "Run with PowerShell"</li>
+        </ol>
+        </div>
+
+        <div class="method">
+            <h3>&#128204; Method 2: Quick Start (Linux/Mac)</h3>
+     <ol>
+     <li>Open terminal in this directory</li>
+     <li>Run: <code>chmod +x start-server.sh</code> (first time only)</li>
+      <li>Run: <code>./start-server.sh</code></li>
+    <li>Open: <a href="http://localhost:8000/index.html" target="_blank">http://localhost:8000/index.html</a></li>
+         </ol>
+        </div>
+
+        <div class="method">
+       <h3>&#128204; Method 3: Manual Server Start</h3>
+       <p>Open command prompt or terminal in this directory and run:</p>
+            <code style="display:block; padding:10px; margin:10px 0;">python -m http.server 8000</code>
+          <p>Then open: <a href="http://localhost:8000/index.html" target="_blank">http://localhost:8000/index.html</a></p>
+        </div>
+
+     <div class="method">
+        <h3>&#128204; Alternative: Read Markdown Files Directly</h3>
+            <p>If you prefer not to use a web server, you can open the markdown files directly:</p>
+       <ul>
+          <li><a href="RPA_Assistant_Quick_Start_Guide.md" target="_blank">Quick Start Guide</a></li>
+          <li><a href="RPA_Assistant_User_Guide.md" target="_blank">Complete User Guide</a></li>
+   <li><a href="RPA_Assistant_Feature_Reference.md" target="_blank">Feature Reference</a></li>
+  <li><a href="RPA_Assistant_Administrator_Guide.md" target="_blank">Administrator Guide</a></li>
+   </ul>
+ <p style="margin-top:15px;">Open these files in Visual Studio Code, Notepad++, or any markdown viewer.</p>
+        </div>
+
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #dee2e6; text-align: center;">
+  <a href="HOW_TO_VIEW.md" class="btn btn-secondary">&#128214; Detailed Instructions</a>
+            <a href="README.md" class="btn btn-secondary">&#128203; Documentation Index</a>
+        </div>
+
+        <p style="margin-top: 30px; text-align: center; color: #6c757d; font-size: 14px;">
+            Having trouble? See <a href="HOW_TO_VIEW.md">HOW_TO_VIEW.md</a> for troubleshooting help.
+        </p>
+    </div>
+
+    <script>
+        // Check if we're running from http:// (server is running)
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        document.getElementById('successMessage').style.display = 'block';
+      document.getElementById('warningMessage').style.display = 'none';
+        }
+
+        // Try to detect if server is running
+        fetch('index.html')
+            .then(response => {
+         if (response.ok) {
+      document.getElementById('successMessage').style.display = 'block';
+             document.getElementById('warningMessage').style.display = 'none';
+         }
+    })
+         .catch(() => {
+// Server not running, keep warning visible
+            });
+  </script>
+</body>
+</html>
